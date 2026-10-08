@@ -1,0 +1,31 @@
+### RANGE MEASUREMENT FILE ###
+# Constructed by O. Heaviside
+
+
+# Project Details
+project = ""
+datasave = "testdata"
+option = meas
+
+#power = default  # This should default to -17 dBm
+# Or if we want to set it manually:
+power = 0 dBm
+
+# Frequency Settings
+fstart = 2200 MHz
+fstop = 2600 MHz
+npts = 101
+# Alternatively:
+# fcenter = 1 MHz
+# fbandwidth = 50 MHz
+# npts = 100
+
+# Polarization of receive horn
+pol = H
+
+# Turntable Settings
+ares = 10.0
+start = 0
+stop = 360
+
+comments = "testing pipeline with py3 new VNA"

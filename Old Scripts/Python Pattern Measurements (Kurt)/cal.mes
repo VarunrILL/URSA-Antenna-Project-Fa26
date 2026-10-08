@@ -1,0 +1,31 @@
+### cal setup for vertical pol RX antenna ###
+
+
+
+# Project Details
+project = ""
+datasave = "testcal"
+option = cal
+
+#power = default  # This should default to -17 dBm
+# Or if we want to set it manually:
+power = 0 dBm
+
+# Frequency Settings
+fstart = 2200 MHz
+fstop = 2600 MHz
+npts = 101
+# Alternatively:
+# fcenter = 1 MHz
+# fbandwidth = 50 MHz
+# npts = 1000
+
+# Polarization of receive horn
+pol = V
+
+# Turntable Settings
+ares = 3.0
+start = 0
+stop = 360
+
+comments = ""
