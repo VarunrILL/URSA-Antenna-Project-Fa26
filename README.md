@@ -69,7 +69,7 @@ Each Start creates `<output folder>\<AUT>_<timestamp>\` containing:
 2. Results tab → **Load EMQuest CSV** → select both 22 September Transient Slot `TableData.csv` files.
 3. Try every plot type. Peak gains should match `Plot_EMQuest_Patterns.m`.
 
-## Hardware bring-up order (with Gabriel)
+## Hardware bring-up order
 
 1. Instruments tab → **List VISA instruments** → **Connect**. The VNA calibration line should say **ON**.
 2. **Test sweep**.
