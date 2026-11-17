@@ -13,6 +13,10 @@ function result = ursa_scan_sphere(cfg, vna, pos, options)
 %                given and cfg.verbose is true, a line is printed instead.
 %   StopFcn      called before every point. Return true to stop the scan. The
 %                data measured so far is kept and saved.
+%   PointFcn     (added for the GUI live view) called after every measured
+%                point with a struct: k, n_points, it, ip (angle indices),
+%                theta, phi, theta_vals, phi_vals, f, s21 (column vector of
+%                the S21 values just measured, [] when cfg.do_vna is false).
 %
 %   Phi runs back and forth (start -> stop, then stop -> start) so it never has
 %   to reset. Data is stored by angle index, so the scan order does not matter.
@@ -32,6 +36,7 @@ arguments
     pos
     options.ProgressFcn = []
     options.StopFcn = []
+    options.PointFcn = []
 end
 
 do_vna  = cfg.do_vna;
@@ -132,6 +137,15 @@ for k = 1:size(scan_path, 1)
                 S12(scan_path(k,3), scan_path(k,4), :) = ursa_read_trace(vna, cfg.meas2);
                 writeline(vna, "CALC:PAR:SEL '" + string(cfg.meas) + "'");   % back to S21
             end
+        end
+        if ~isempty(options.PointFcn)                    % live data for the GUI
+            pinfo = struct("k", k, "n_points", nPts, "it", scan_path(k,3), "ip", scan_path(k,4), ...
+                "theta", scan_path(k,1), "phi", scan_path(k,2), "theta_vals", theta_vals, ...
+                "phi_vals", phi_vals, "f", f, "s21", []);
+            if do_vna
+                pinfo.s21 = reshape(S(scan_path(k,3), scan_path(k,4), :), [], 1);
+            end
+            options.PointFcn(pinfo);
         end
         if mod(k, cfg.progress_every) == 0 || k == nPts
             el = toc(t_start);
