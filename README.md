@@ -1,6 +1,6 @@
 # URSA Antenna Measurement GUI (MATLAB)
 
-A MATLAB app for antenna radiation-pattern measurements, meant to replace EMQuest.
+A MATLAB app for antenna radiation-pattern measurements.
 It connects to the Keysight VNA, the EMCenter AUT positioner and (optionally) the old
 sensing-horn controller. It runs dual-polarization sphere scans with a live view, applies
 gain-substitution calibration, and plots and exports the results. It can also load EMQuest
