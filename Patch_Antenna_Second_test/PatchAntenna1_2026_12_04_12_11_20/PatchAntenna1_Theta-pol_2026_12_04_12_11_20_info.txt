@@ -1,0 +1,15 @@
+Dataset: PatchAntenna1 Theta-pol 2026_12_04_12_11_20
+Polarization: Theta
+Source: GUI scan
+Units of gain_dB: dB (|S21|)
+Theta: 0 to 180 deg (19 points)
+Phi: 0 to 360 deg (37 points)
+Frequency: 0.010000 to 3.000000 GHz (300 points, 1 exported)
+Calibration: No calibration: values are |S21| in dB.
+AUT: PatchAntenna1
+operator: 
+comments: 
+start_time: 04-Dec-2026 12:11:27
+end_time: 04-Dec-2026 12:23:05
+vna_idn: Keysight Technologies,N5224B,MY58422253,A.15.40.11
+correction_on: 1

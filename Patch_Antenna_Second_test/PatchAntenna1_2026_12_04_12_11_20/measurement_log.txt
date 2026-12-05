@@ -1,0 +1,9 @@
+URSA Measurement GUI 1.0
+AUT: PatchAntenna1
+Operator: 
+Comments: 
+Theta 0:10:180, phi 0:10:360, polarizations: Theta, Phi (manual)
+04-Dec-2026 12:11:27  start Theta-pol
+04-Dec-2026 12:23:05  end Theta-pol
+04-Dec-2026 12:23:08  start Phi-pol
+04-Dec-2026 12:23:49  end Phi-pol
